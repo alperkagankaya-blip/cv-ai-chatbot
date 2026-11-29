@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Alper Kağan Kaya — AI CV &amp; Chatbot</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
+    <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
+
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <a href="#top" class="brand">
+          <span class="brand-dot"></span>
+          <span>Alper Kağan Kaya</span>
+        </a>
+
+        <nav class="nav-links" aria-label="Primary">
+          <a href="#chatbot" data-i18n="nav_chat">AI Chatbot</a>
+          <a href="#about" data-i18n="nav_about">About</a>
+          <a href="#skills" data-i18n="nav_skills">Skills</a>
+          <a href="#interests" data-i18n="nav_interests">Interests</a>
+          <a href="#contact" data-i18n="nav_contact">Contact</a>
+        </nav>
+
+        <div class="topbar-actions">
+          <div class="status-pill" id="ai-status" title="Gemini API status">
+            <span class="status-dot"></span>
+            <span data-i18n="status_checking">Checking AI...</span>
+          </div>
+          <div class="lang-toggle" role="group" aria-label="Language switch">
+            <button type="button" class="lang-btn active" data-lang="en">EN</button>
+            <button type="button" class="lang-btn" data-lang="tr">TR</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main id="top" class="container main-content">
+      <!-- HERO + PRIMARY CHATBOT WORKSPACE -->
+      <section id="chatbot" class="hero-grid">
+        <div class="hero-intro">
+          <div class="eyebrow">
+            <span data-i18n="hero_badge">Boğaziçi University • MIS (2nd Year)</span>
+          </div>
+          <h1>
+            Alper Kağan <span class="accent-text">Kaya</span>
+          </h1>
+          <p class="hero-subtitle" data-i18n="hero_subtitle">
+            Aspiring to bridge <strong>Technology &amp; Banking</strong> — curious learner, builder, and Management Information Systems undergraduate.
+          </p>
+
+          <p class="hero-desc" data-i18n="hero_desc">
+            I enjoy learning new things, putting ideas into practice, and staying open to fresh perspectives. Use the interactive AI assistant on the right to explore my CV, skills, and goals—or switch to Job Match mode to test fit for a role.
+          </p>
+
+          <div class="hero-cta-row">
+            <a href="mailto:alperkagankaya@gmail.com" class="btn btn-primary">
+              <span data-i18n="cta_email">Email Me</span>
+            </a>
+            <a
+              href="https://www.linkedin.com/in/alper-ka%C4%9Fan-kaya-51370423b/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-secondary"
+            >
+              LinkedIn
+            </a>
+            <a
+              href="https://github.com/alperkagankaya-blip"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-secondary"
+            >
+              GitHub
+            </a>
+          </div>
+
+          <div class="mini-highlights">
+            <div class="highlight-item">
+              <span class="highlight-label" data-i18n="hl_focus_label">Career Focus</span>
+              <span class="highlight-value" data-i18n="hl_focus_val">FinTech &amp; Banking Tech</span>
+            </div>
+            <div class="highlight-item">
+              <span class="highlight-label" data-i18n="hl_core_label">Core Stack</span>
+              <span class="highlight-value">Python • SQL • Excel</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- MAIN CHATBOT PANEL -->
+        <div class="chat-card" aria-label="AI CV Chatbot">
+          <div class="chat-header">
+            <div class="chat-title-wrap">
+              <div class="bot-avatar" aria-hidden="true">AI</div>
+              <div>
+                <h2 data-i18n="chat_title">Ask Alper's AI Assistant</h2>
+                <p class="chat-subtitle" data-i18n="chat_subtitle">
+                  Powered by Google Gemini • Grounded in my real CV
+                </p>
+              </div>
+            </div>
+            <div class="chat-header-controls">
+              <div class="mode-switch" role="group" aria-label="Chat mode">
+                <button type="button" class="mode-btn active" data-mode="chat" data-i18n="mode_chat">
+                  Q&amp;A
+                </button>
+                <button type="button" class="mode-btn" data-mode="job_match" data-i18n="mode_match">
+                  Job Match
+                </button>
+              </div>
+              <button
+                type="button"
+                id="clear-chat-btn"
+                class="icon-btn"
+                title="Clear conversation"
+                data-i18n-title="clear_chat"
+              >
+                ↺
+              </button>
+            </div>
+          </div>
+
+          <div id="chat-messages" class="chat-messages" aria-live="polite"></div>
+
+          <div class="quick-prompts" id="quick-prompts"></div>
+
+          <form id="chat-form" class="chat-input-area">
+            <textarea
+              id="chat-input"
+              rows="2"
+              maxlength="2000"
+              placeholder="Ask about Alper's education, skills, career goals..."
+              required
+            ></textarea>
+            <div class="chat-input-footer">
+              <span id="char-count" class="char-count">0 / 2000</span>
+              <button type="submit" id="send-btn" class="send-btn">
+                <span data-i18n="send_btn">Send</span>
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- ABOUT & EDUCATION -->
+      <section id="about" class="cv-section">
+        <div class="section-header">
+          <span class="section-tag" data-i18n="tag_profile">Profile</span>
+          <h2 data-i18n="about_heading">About &amp; Education</h2>
+        </div>
+
+        <div class="two-col-grid">
+          <article class="glass-card">
+            <h3 data-i18n="about_card_title">Who I Am</h3>
+            <p class="card-body" data-i18n="about_card_body">
+              I am a 2nd-year Management Information Systems student at Boğaziçi University. I love learning new concepts and applying them to real problems, and I deeply value openness to new ideas. After graduation, my goal is to work at the intersection of technology and banking.
+            </p>
+          </article>
+
+          <article class="glass-card">
+            <div class="edu-top">
+              <div>
+                <h3 data-i18n="edu_school">Boğaziçi University</h3>
+                <p class="edu-major" data-i18n="edu_major">
+                  B.S. in Management Information Systems
+                </p>
+              </div>
+              <span class="pill-badge" data-i18n="edu_year">2nd Year</span>
+            </div>
+            <p class="card-body subtle" data-i18n="edu_note">
+              Combining information systems, software fundamentals, statistics, economics, and marketing to prepare for modern digital banking and FinTech roles.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- SKILLS -->
+      <section id="skills" class="cv-section">
+        <div class="section-header">
+          <span class="section-tag" data-i18n="tag_capabilities">Capabilities</span>
+          <h2 data-i18n="skills_heading">Skills &amp; Competencies</h2>
+        </div>
+
+        <div class="two-col-grid">
+          <article class="glass-card">
+            <h3 data-i18n="skills_tech_title">Technical &amp; Analytical</h3>
+            <div class="chip-grid">
+              <span class="skill-chip">Python</span>
+              <span class="skill-chip">SQL</span>
+              <span class="skill-chip">Excel</span>
+              <span class="skill-chip" data-i18n="skill_prog">Programming</span>
+              <span class="skill-chip" data-i18n="skill_stats">Statistics</span>
+            </div>
+          </article>
+
+          <article class="glass-card">
+            <h3 data-i18n="skills_biz_title">Business &amp; Languages</h3>
+            <div class="chip-grid">
+              <span class="skill-chip" data-i18n="skill_econ">Economics</span>
+              <span class="skill-chip" data-i18n="skill_mkt">Marketing</span>
+              <span class="skill-chip" data-i18n="skill_en">English</span>
+              <span class="skill-chip" data-i18n="skill_tr">Turkish (Native)</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- FEATURED PROJECT (THIS SITE) + HOBBIES -->
+      <section id="interests" class="cv-section">
+        <div class="section-header">
+          <span class="section-tag" data-i18n="tag_more">Beyond Academics</span>
+          <h2 data-i18n="interests_heading">Featured Build &amp; Interests</h2>
+        </div>
+
+        <div class="two-col-grid">
+          <article class="glass-card project-highlight">
+            <div class="edu-top">
+              <h3 data-i18n="proj_title">AI-Powered CV &amp; Chatbot</h3>
+              <span class="pill-badge" data-i18n="proj_badge">Live Project</span>
+            </div>
+            <p class="card-body" data-i18n="proj_desc">
+              Built with Node.js, Express, and Google Gemini API. Designed to turn a static CV into an interactive conversation where visitors can ask questions or evaluate role fit in real time.
+            </p>
+            <div class="chip-grid compact">
+              <span class="mini-tech">Node.js</span>
+              <span class="mini-tech">Express</span>
+              <span class="mini-tech">Gemini API</span>
+              <span class="mini-tech">Render</span>
+            </div>
+          </article>
+
+          <article class="glass-card">
+            <h3 data-i18n="hobbies_title">Hobbies &amp; Personal Interests</h3>
+            <div class="hobby-list">
+              <div class="hobby-item" data-i18n="hobby_guitar">🎸 Electric &amp; Classical Guitar</div>
+              <div class="hobby-item" data-i18n="hobby_chess">♟️ Chess</div>
+              <div class="hobby-item" data-i18n="hobby_cycling">🚴 Cycling</div>
+              <div class="hobby-item" data-i18n="hobby_lifting">🏋️ Weightlifting</div>
+              <div class="hobby-item" data-i18n="hobby_games">🎮 Video Games</div>
+              <div class="hobby-item" data-i18n="hobby_research">📚 History &amp; Medical Research</div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- CONTACT -->
+      <section id="contact" class="cv-section">
+        <div class="glass-card contact-card">
+          <div>
+            <span class="section-tag" data-i18n="tag_connect">Connect</span>
+            <h2 data-i18n="contact_heading">Get in Touch</h2>
+            <p class="card-body subtle" data-i18n="contact_sub">
+              Open to internships, learning collaborations, and conversations around technology and banking.
+            </p>
+          </div>
+          <div class="contact-links">
+            <a href="mailto:alperkagankaya@gmail.com" class="contact-pill">
+              ✉ alperkagankaya@gmail.com
+            </a>
+            <a
+              href="https://www.linkedin.com/in/alper-ka%C4%9Fan-kaya-51370423b/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="contact-pill"
+            >
+              in LinkedIn
+            </a>
+            <a
+              href="https://github.com/alperkagankaya-blip"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="contact-pill"
+            >
+              &lt;/&gt; GitHub
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <span>© <span id="year"></span> Alper Kağan Kaya</span>
+        <span data-i18n="footer_note">Built with Node.js, Express &amp; Google Gemini</span>
+      </div>
+    </footer>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

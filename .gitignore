@@ -1,0 +1,6 @@
+node_modules/
+.env
+.env.*
+api_key
+Geminiapikey
+.DS_Store
